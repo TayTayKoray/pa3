@@ -1,0 +1,7 @@
+{% set summary = summary_raw.content | b64decode | from_json %}
+<html>
+<body>
+<p>Student {{ student_id_last4 }}</p>
+<p>total_requests: {{ summary.total_requests }}</p>
+</body>
+</html>

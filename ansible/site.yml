@@ -1,0 +1,47 @@
+---
+- name: bootstrap
+  hosts: report
+  gather_facts: false
+  tasks:
+    - name: update apt cache
+      ansible.builtin.raw: if [ ! -f /var/lib/apt/lists/lock ]; then apt-get update; fi
+      changed_when: false
+
+    - name: install python3
+      ansible.builtin.raw: if ! command -v python3 >/dev/null 2>&1; then apt-get install -y python3; fi
+      changed_when: false
+
+- name: nginx and home page
+  hosts: report
+  tasks:
+    - name: install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: summary json
+      ansible.builtin.slurp:
+        src: /out/summary.json
+      register: summary_raw
+
+    - name: write conf
+      ansible.builtin.template:
+        src: site.conf.j2
+        dest: /etc/nginx/sites-enabled/default
+      notify: reload nginx
+
+    - name: write home page
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/html/index.html
+      notify: reload nginx
+
+    - name: start nginx
+      ansible.builtin.command:
+        cmd: nginx
+        creates: /run/nginx.pid
+
+  handlers:
+    - name: reload nginx
+      ansible.builtin.command:
+        cmd: nginx -s reload
