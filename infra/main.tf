@@ -31,7 +31,7 @@ resource "docker_container" "pa3_app" {
     type   = "volume"
   }
 
-  command = ["/data/PA3_sample.log", "/out"]
+  command = ["/data/access.log", "/out"]
 
   must_run = false
 

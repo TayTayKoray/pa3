@@ -4,7 +4,7 @@
   gather_facts: false
   tasks:
     - name: update apt cache
-      ansible.builtin.raw: if [ ! -f /var/lib/apt/lists/lock ]; then apt-get update; fi
+      ansible.builtin.raw: apt-get update
       changed_when: false
 
     - name: install python3
