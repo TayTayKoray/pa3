@@ -21,7 +21,7 @@
 
     - name: summary json
       ansible.builtin.slurp:
-        src: /out/summary.json
+        src: "{{ summary_path }}"
       register: summary_raw
 
     - name: write conf
