@@ -1,0 +1,179 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # docker_container.pa3_app will be created
+  + resource "docker_container" "pa3_app" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = [
+          + "/data/access.log",
+          + "/out",
+        ]
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "net2008-pa3:1.0"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = false
+      + name                                        = "pa3-app"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "owner"
+          + value = "0680"
+        }
+
+      + mounts {
+          + read_only = true
+          + source    = "/home/allen/net2008-pa3/data"
+          + target    = "/data"
+          + type      = "bind"
+        }
+      + mounts {
+          + source = "pa3-out"
+          + target = "/out"
+          + type   = "volume"
+        }
+    }
+
+  # docker_container.pa3_report will be created
+  + resource "docker_container" "pa3_report" {
+      + attach                                      = false
+      + bridge                                      = (known after apply)
+      + command                                     = [
+          + "sleep",
+          + "infinity",
+        ]
+      + container_logs                              = (known after apply)
+      + container_read_refresh_timeout_milliseconds = 15000
+      + entrypoint                                  = (known after apply)
+      + env                                         = (known after apply)
+      + exit_code                                   = (known after apply)
+      + hostname                                    = (known after apply)
+      + id                                          = (known after apply)
+      + image                                       = "debian:bookworm-slim"
+      + init                                        = (known after apply)
+      + ipc_mode                                    = (known after apply)
+      + log_driver                                  = (known after apply)
+      + logs                                        = false
+      + memory_reservation                          = 0
+      + must_run                                    = true
+      + name                                        = "pa3-report"
+      + network_data                                = (known after apply)
+      + network_mode                                = "bridge"
+      + platform                                    = (known after apply)
+      + read_only                                   = false
+      + remove_volumes                              = true
+      + restart                                     = "no"
+      + rm                                          = false
+      + runtime                                     = (known after apply)
+      + security_opts                               = (known after apply)
+      + shm_size                                    = (known after apply)
+      + start                                       = true
+      + stdin_open                                  = false
+      + stop_signal                                 = (known after apply)
+      + stop_timeout                                = (known after apply)
+      + tty                                         = false
+      + wait                                        = false
+      + wait_timeout                                = 60
+
+      + healthcheck (known after apply)
+
+      + labels {
+          + label = "owner"
+          + value = "0680"
+        }
+
+      + mounts {
+          + source = "pa3-out"
+          + target = "/out"
+          + type   = "volume"
+        }
+
+      + networks_advanced {
+          + aliases        = []
+          + driver_opts    = []
+          + link_local_ips = []
+          + name           = "pa3-net"
+            # (3 unchanged attributes hidden)
+        }
+
+      + ports {
+          + external = 8800
+          + internal = 80
+          + ip       = "0.0.0.0"
+          + protocol = "tcp"
+        }
+    }
+
+  # docker_network.pa3_net will be created
+  + resource "docker_network" "pa3_net" {
+      + driver      = (known after apply)
+      + id          = (known after apply)
+      + internal    = (known after apply)
+      + ipam_driver = "default"
+      + name        = "pa3-net"
+      + options     = (known after apply)
+      + scope       = (known after apply)
+
+      + ipam_config (known after apply)
+    }
+
+  # docker_volume.pa3_out will be created
+  + resource "docker_volume" "pa3_out" {
+      + driver     = (known after apply)
+      + id         = (known after apply)
+      + mountpoint = (known after apply)
+      + name       = "pa3-out"
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + report_url       = "http://localhost:8800"
+  + student_id_last4 = "0680"
+docker_volume.pa3_out: Creating...
+docker_network.pa3_net: Creating...
+docker_volume.pa3_out: Creation complete after 1s [id=pa3-out]
+docker_container.pa3_app: Creating...
+docker_container.pa3_app: Creation complete after 0s [id=e2815c6c9834f7b8247894505f04a7d77dca0eaaf236c912b4d00809f3829d8d]
+docker_network.pa3_net: Creation complete after 3s [id=cb608381204147d82d505f0b8b130435375471be1b3ac5926558affa2ca900cb]
+docker_container.pa3_report: Creating...
+docker_container.pa3_report: Creation complete after 1s [id=579adc905848f5a2e4bcd2746c649ed43d53f50d47bd98c5e75afb17a2c50d15]
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+report_url = "http://localhost:8800"
+student_id_last4 = "0680"
