@@ -1,8 +1,0 @@
-.git/
-infra/
-ansible/
-evidence/
-tools/
-data/
-__pycache__/
-*.pyc
